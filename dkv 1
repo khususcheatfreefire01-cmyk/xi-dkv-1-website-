@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XI DKV 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c; /* Warna latar belakang gelap */
+            color: #e2e8f0; /* Warna teks terang */
+            transition: background-color 0.5s ease;
+        }
+        .container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .slide {
+            display: none;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 2rem;
+            width: 100%;
+        }
+        .slide.active {
+            display: flex;
+        }
+        .komuk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            justify-items: center;
+        }
+        .komuk-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .button {
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            font-size: 1.25rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Halaman Awal -->
+    <div id="slide1" class="container slide active">
+        <h1 class="text-6xl font-extrabold text-white">XI DKV 1</h1>
+        <button onclick="showSlide('slide2')" class="button bg-blue-600 text-white hover:bg-blue-700">Lanjut</button>
+    </div>
+
+    <!-- Halaman Pilihan -->
+    <div id="slide2" class="container slide">
+        <h2 class="text-4xl font-bold mb-8">Pilih Salah Satu</h2>
+        <div class="flex flex-col md:flex-row gap-4 w-full max-w-xl">
+            <button onclick="showSlide('slide3-komuk')" class="button bg-pink-600 text-white hover:bg-pink-700 flex-1">Komuk</button>
+            <button onclick="showSlide('slide3-daget')" class="button bg-green-600 text-white hover:bg-green-700 flex-1">Hadiah Daget</button>
+        </div>
+        <button onclick="showSlide('slide1')" class="button bg-gray-600 text-white hover:bg-gray-700 mt-8 text-base">Kembali</button>
+    </div>
+
+    <!-- Halaman Komuk -->
+    <div id="slide3-komuk" class="container slide">
+        <h2 class="text-4xl font-bold mb-8">Foto-foto Komuk</h2>
+        <div class="komuk-grid max-w-4xl mx-auto">
+            <!-- Ganti URL ini dengan URL gambar Anda. Anda bisa mengunggahnya ke layanan seperti Imgur atau Google Photos. -->
+            <img src="http://googleusercontent.com/file_content/1" alt="Foto Komuk 1">
+            <img src="http://googleusercontent.com/file_content/0" alt="Foto Komuk 2">
+            <img src="http://googleusercontent.com/file_content/2" alt="Foto Komuk 3">
+            <img src="http://googleusercontent.com/file_content/3" alt="Foto Komuk 4">
+            <img src="http://googleusercontent.com/file_content/4" alt="Foto Komuk 5">
+            <img src="http://googleusercontent.com/file_content/5" alt="Foto Komuk 6">
+            <img src="http://googleusercontent.com/file_content/6" alt="Foto Komuk 7">
+            <img src="http://googleusercontent.com/file_content/7" alt="Foto Komuk 8">
+            <img src="http://googleusercontent.com/file_content/8" alt="Foto Komuk 9">
+        </div>
+        <button onclick="showSlide('slide2')" class="button bg-gray-600 text-white hover:bg-gray-700 mt-8 text-base">Kembali</button>
+    </div>
+
+    <!-- Halaman Hadiah Daget -->
+    <div id="slide3-daget" class="container slide">
+        <h2 class="text-4xl font-bold mb-8">Hadiah Daget</h2>
+        <p class="text-3xl font-bold text-red-400">"BAYAR KAS GA LU, KALO GA GUE TEMBAK MAKE SENAPAN"</p>
+        <button onclick="showSlide('slide2')" class="button bg-gray-600 text-white hover:bg-gray-700 mt-8 text-base">Kembali</button>
+    </div>
+
+    <script>
+        function showSlide(slideId) {
+            // Sembunyikan semua slide
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+
+            // Tampilkan slide yang dipilih
+            document.getElementById(slideId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
+      
